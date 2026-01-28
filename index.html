@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>popfloat</title>
+
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  background:#000;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+
+/* WRAPPER */
+#player-wrap{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* VIDEO BOX */
+.video-box{
+  position:relative;
+  width:90%;
+  max-width:900px;
+  height:60vh;
+}
+
+/* VIDEO */
+#responsiveVideo{
+  width:100%;
+  height:100%;
+  background:#000;
+  border-radius:18px;
+}
+
+/* PLAY BUTTON */
+.play-button{
+  position:absolute;
+  inset:0;
+  margin:auto;
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:rgba(255,255,255,.25);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+}
+
+.play-button span{
+  width:0;
+  height:0;
+  border-left:26px solid #fff;
+  border-top:14px solid transparent;
+  border-bottom:14px solid transparent;
+  margin-left:5px;
+}
+
+/* VISITOR */
+#visit-counter{
+  position:fixed;
+  bottom:8px;
+  right:10px;
+  background:rgba(0,0,0,.7);
+  color:#00ffcc;
+  font-size:12px;
+  padding:5px 10px;
+  border-radius:20px;
+  box-shadow:0 0 10px rgba(0,255,204,.6);
+}
+</style>
+</head>
+
+<body>
+
+<!-- DATA VIDEO -->
+<div id="videoData"
+     data-src="https://vast.vstserv.com/vast?spot_id=2015526">
+</div>
+
+<div id="player-wrap">
+  <div class="video-box">
+    <video id="responsiveVideo"></video>
+    <div class="play-button" id="customPlay"><span></span></div>
+  </div>
+</div>
+
+<div id="visit-counter">👁️ <span id="visit-number">Online</span></div>
+
+<script>
+/* ===== IKLAN ===== */
+const AD_URL = "https://bmmads.com/get/?spot_id=2015527&cat=1&subid=1062372791";
+
+/* ===== VIDEO ===== */
+const playBtn = document.getElementById("customPlay");
+const data = document.getElementById("videoData");
+const srcList = data.dataset.src.split(",");
+const selected = srcList[Math.floor(Math.random()*srcList.length)];
+
+playBtn.onclick = () => {
+
+  const w = window.open("about:blank","_blank");
+
+  w.document.write(`
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<style>
+html,body{
+  margin:0;
+  height:100%;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+video{
+  width:90%;
+  max-width:900px;
+  border-radius:16px;
+}
+</style>
+</head>
+<body>
+<video src="${selected}" autoplay controls></video>
+<script>
+document.querySelector("video").onended = function(){
+  location.href = "${AD_URL}";
+};
+<\/script>
+</body>
+</html>
+  `);
+
+  w.document.close();
+  location.href = AD_URL;
+};
+</script>
+
+<!-- COUNTER -->
+<script>
+(function(){
+  var uid = localStorage.getItem("wa_uid") || Math.random().toString(36).substr(2);
+  localStorage.setItem("wa_uid", uid);
+
+  var img = new Image();
+  img.src = "//whos.amung.us/pingjs/?k=patras&t=" + uid;
+})();
+</script>
+
+</body>
+</html>
